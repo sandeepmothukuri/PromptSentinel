@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Callable
 
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -17,6 +18,8 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
 from promptsentinel.scanner import Scanner, Severity
+
+logger = logging.getLogger(__name__)
 
 
 class PromptSentinelMiddleware(BaseHTTPMiddleware):
@@ -56,7 +59,7 @@ class PromptSentinelMiddleware(BaseHTTPMiddleware):
                                     ],
                                 },
                             )
-            except (json.JSONDecodeError, UnicodeDecodeError):
-                pass
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                logger.debug("Ignoring malformed request body: %s", exc)
 
         return await call_next(request)
