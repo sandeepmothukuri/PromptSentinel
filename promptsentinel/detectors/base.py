@@ -37,7 +37,7 @@ class RegexDetector(Detector):
         self.name = name
         self.severity = severity
         self.message = message
-        self._patterns: list[Pattern[str]] = [
+        self._patterns: list[re.Pattern[str]] = [
             p if isinstance(p, re.Pattern) else re.compile(p, flags) for p in patterns
         ]
 
