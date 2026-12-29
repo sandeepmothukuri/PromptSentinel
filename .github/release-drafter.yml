@@ -3,27 +3,34 @@ tag-template: "v$RESOLVED_VERSION"
 
 categories:
   - title: "New Detectors"
-    labels: ["detection", "feature"]
+    when:
+      labels: ["detection", "feature"]
   - title: "Bug Fixes"
-    labels: ["bug", "fix"]
+    when:
+      labels: ["bug", "fix"]
   - title: "False Negative Fixes"
-    labels: ["false-negative"]
+    when:
+      labels: ["false-negative"]
   - title: "Documentation"
-    labels: ["documentation", "docs"]
+    when:
+      labels: ["documentation", "docs"]
   - title: "Maintenance"
-    labels: ["dependencies", "chore", "refactor"]
+    when:
+      labels: ["dependencies", "chore", "refactor"]
 
-change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: breaking-change
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels: ["feature", "detection", "enhancement"]
+  - type: version-resolver
+    semver-increment: patch
+
+pr-template: "- $PR_TITLE @$PR_AUTHOR (#$PR_NUMBER)"
 change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels: ["breaking-change"]
-  minor:
-    labels: ["feature", "detection", "enhancement"]
-  patch:
-    labels: ["bug", "fix", "false-negative", "documentation", "dependencies", "chore"]
-  default: patch
 
 template: |
   ## What's Changed
