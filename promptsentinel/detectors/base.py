@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from re import Pattern
 
 
 @dataclass(frozen=True)
@@ -30,7 +29,7 @@ class RegexDetector(Detector):
     def __init__(
         self,
         name: str,
-        patterns: Sequence[str | Pattern[str]],
+        patterns: Sequence[str | re.Pattern[str]],
         severity: int,
         message: str = "",
         flags: int = re.IGNORECASE,
@@ -38,7 +37,7 @@ class RegexDetector(Detector):
         self.name = name
         self.severity = severity
         self.message = message
-        self._patterns: list[Pattern[str]] = [
+        self._patterns: list[re.Pattern[str]] = [
             p if isinstance(p, re.Pattern) else re.compile(p, flags) for p in patterns
         ]
 
